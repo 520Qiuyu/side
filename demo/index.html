@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>边记 Todo 桌面原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="desktop" aria-label="边记桌面原型">
+      <section class="desktop__wallpaper" aria-hidden="true">
+        <div class="aurora aurora--blue"></div>
+        <div class="aurora aurora--rose"></div>
+        <div class="aurora aurora--gold"></div>
+      </section>
+
+      <section class="desktop-window desktop-window--notes" aria-label="当前工作窗口">
+        <div class="window-chrome">
+          <span class="traffic-light traffic-light--red"></span>
+          <span class="traffic-light traffic-light--yellow"></span>
+          <span class="traffic-light traffic-light--green"></span>
+        </div>
+        <div class="document-preview">
+          <p class="eyebrow">Focus Mode</p>
+          <h1>把临时念头放到屏幕边缘</h1>
+          <p>
+            边记默认退到右侧，只留下最近 deadline 的一条 Todo 和未完成数量。
+            需要查看时，鼠标移入即可展开。
+          </p>
+          <div class="document-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="dock" aria-label="桌面程序坞">
+        <button class="dock__item" type="button" aria-label="Finder"></button>
+        <button class="dock__item dock__item--active" type="button" aria-label="边记"></button>
+        <button class="dock__item" type="button" aria-label="日历"></button>
+        <button class="dock__item" type="button" aria-label="设置"></button>
+      </section>
+
+      <aside class="todo-widget" id="todoWidget" aria-label="边记 Todo 右侧悬浮列表">
+        <div class="todo-widget__collapsed" id="collapsedWidget" tabindex="0" aria-label="边记收起态，可拖拽，鼠标移入展开待办列表">
+          <div class="app-mark" aria-hidden="true">念</div>
+          <div class="collapsed-copy">
+            <span class="collapsed-copy__label">最近</span>
+            <strong id="nearestTodoTitle">准备产品 Demo 讲稿</strong>
+          </div>
+          <span class="todo-count" id="todoCount" aria-label="未完成待办数量">4</span>
+        </div>
+
+        <div class="todo-panel" aria-label="边记展开待办面板">
+          <header class="todo-panel__header">
+            <div>
+              <p class="eyebrow">bianji</p>
+              <h2>今日念头</h2>
+            </div>
+            <button class="icon-button" id="addTodoButton" type="button" aria-label="添加 Todo">+</button>
+          </header>
+
+          <div class="focus-card">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <div>
+              <span class="focus-card__label">最近 deadline</span>
+              <strong id="focusTodoTitle">准备产品 Demo 讲稿</strong>
+            </div>
+            <time id="focusTodoTime">今天 14:00</time>
+          </div>
+
+          <ul class="todo-list" id="todoList" aria-label="未完成 Todo 列表"></ul>
+
+          <footer class="todo-panel__footer">
+            <span id="footerHint">移出后自动收起</span>
+            <button class="ghost-button" id="quickAddButton" type="button">快速添加</button>
+          </footer>
+        </div>
+      </aside>
+
+      <div class="modal-backdrop" id="modalBackdrop" hidden>
+        <section class="todo-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <button class="modal-close" id="closeModalButton" type="button" aria-label="关闭添加 Todo 弹窗">×</button>
+          <p class="eyebrow">Quick Capture</p>
+          <h2 id="modalTitle">添加一个新的念头</h2>
+          <p class="modal-description">只记录必要内容，deadline 可选；按 Esc 可关闭弹窗。</p>
+
+          <form class="todo-form" id="todoForm">
+            <label for="todoTitle">Todo 内容</label>
+            <input
+              id="todoTitle"
+              name="title"
+              type="text"
+              placeholder="例如：给设计稿补充交互说明"
+              autocomplete="off"
+              required
+            />
+
+            <label for="todoDeadline">Deadline</label>
+            <input id="todoDeadline" name="deadline" type="datetime-local" />
+
+            <button class="primary-button" type="submit">添加到右侧</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
